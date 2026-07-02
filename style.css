@@ -409,23 +409,6 @@ h4 {
   font-weight: 700;
 }
 
-/* Calculateur teaser */
-.calc-teaser {
-  background: var(--color-surface);
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-}
-
-.calc-teaser h3 { margin-bottom: 0.5rem; }
-
-.calc-note {
-  font-size: 0.8rem;
-  color: var(--color-text-mute);
-  margin-top: 0.75rem;
-  font-style: italic;
-}
-
 /* ============================================================
    A propos
    ============================================================ */
@@ -535,6 +518,12 @@ h4 {
 .contact-link:hover {
   border-color: var(--color-accent);
   transform: translateX(4px);
+}
+
+/* Evite le debordement de l'email long sur mobile */
+.contact-link span:not(.contact-icon) {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .contact-icon {
