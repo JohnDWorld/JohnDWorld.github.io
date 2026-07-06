@@ -349,6 +349,23 @@ h4 {
 
 .offer-card .btn { margin-top: auto; }
 
+.offer-price {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.offer-price strong { color: var(--color-accent); font-weight: 800; }
+.offer-price .offer-price-note {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-text-mute);
+  margin-top: 0.15rem;
+}
+.offer-card .offer-price + .btn { margin-top: 0.85rem; }
+
 .offer-note {
   color: var(--color-text-mute);
   font-size: 0.95rem;
