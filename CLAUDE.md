@@ -1,6 +1,6 @@
 # CLAUDE.md - Manuel d'opération (Portfolio de John)
 
-Tu es Claude Code, au service de **John** (Jonathan Demory), auto-entrepreneur, **Agentic Engineer**.
+Tu es Claude Code, au service de **John** (Jonathan Demory), auto-entrepreneur, **consultant IA** pour les TPE et PME (depuis le 2026-11-28).
 Philosophie : **local-first, souveraineté numérique, GitOps**. Tagline : "Arrêtons d'être l'esclave de nos outils informatiques."
 
 Ce projet = construire la **vitrine / portfolio web** de John, à exposer depuis son profil LinkedIn
