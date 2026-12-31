@@ -1,0 +1,102 @@
+/* La même patte que les réels de John (papier crème, trait brun épais, ombre franche, orange chaud), en clair. */
+@font-face { font-family: "Bricolage"; src: url("fonts/Bricolage.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("fonts/Caveat.ttf") format("truetype"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --fond: #fff6e6;
+  --fond-alt: #ffeac2;
+  --papier: #fffdf8;
+  --trait: #2a221c;
+  --texte: #2a221c;
+  --doux: #5f5246;
+  --soleil: #ffb23e;
+  --lien: #8a4a05;
+  --alerte: #b3361f;
+  --trait-epais: 2.5px solid var(--trait);
+  --ombre: 5px 6px 0 var(--trait);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body { background: var(--fond); color: var(--texte); font: 1.0625rem/1.6 "Bricolage", system-ui, sans-serif; }
+a { color: var(--lien); text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:focus-visible { outline: 3px solid var(--lien); outline-offset: 3px; }
+ul, ol { list-style: none; }
+
+.container { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+.section { padding: 3.5rem 0; }
+.section-alt { background: var(--fond-alt); border-block: var(--trait-epais); }
+#preuves { padding-top: 1rem; }
+
+h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.6rem); font-weight: 800; }
+h1 span { display: block; margin-top: 0.3em; }
+h2 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); font-weight: 800; margin-bottom: 1rem; }
+h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem; }
+h4 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.25rem; }
+p { text-wrap: pretty; }
+
+/* un seul bouton principal */
+.btn { display: inline-block; padding: 0.85rem 1.5rem; border: var(--trait-epais); border-radius: 999px; background: var(--soleil);
+  box-shadow: 0 5px 0 var(--trait); color: var(--texte); font-weight: 800; text-decoration: none; text-align: center; }
+.btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--trait); }
+
+.nav { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; }
+.nav-brand { font-weight: 800; }
+
+.hero { background: radial-gradient(55% 95% at 85% 0%, #ffd27a, transparent), var(--fond); }
+.hero-content { padding-block: 1.5rem 3rem; max-width: 68rem; }
+.hero h1 { max-width: 20em; margin-bottom: 1.25rem; }
+.eyebrow { font-weight: 700; color: var(--lien); margin-bottom: 0.75rem; }
+.hero-sub { max-width: 36em; font-size: 1.15rem; margin-bottom: 1.75rem; }
+.hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+
+.section-sub { max-width: 40em; color: var(--doux); margin-bottom: 2rem; }
+.section-note { max-width: 40em; margin-top: 2rem; }
+
+.grid { display: grid; gap: 1.5rem; }
+@media (min-width: 40rem) { .grid-2, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 56rem) { .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+.card { background: var(--papier); border: var(--trait-epais); border-radius: 18px; box-shadow: var(--ombre); padding: 1.5rem; }
+.card-accent { background: var(--soleil); }
+.chiffre { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; margin-bottom: 0.75rem; }
+.chiffre s { color: var(--alerte); font-weight: 700; font-size: 1.25rem; }
+.chiffre strong { font-size: 3.2rem; line-height: 1; font-weight: 800; background: var(--soleil); border: var(--trait-epais); border-radius: 14px; padding: 0.1em 0.3em; }
+.etiquette { font-family: "Caveat", cursive; font-weight: 700; font-size: 1.45rem; color: var(--lien); line-height: 1.2; margin-bottom: 0.25rem; }
+
+/* le bloc « avis » n'apparaît que lorsqu'il contient un avis */
+#avis:not(:has(blockquote)) { display: none; }
+blockquote footer { margin-top: 0.75rem; font-weight: 700; }
+
+.about { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 56rem) { .about:has(.photo img) { grid-template-columns: 16rem 1fr; } }
+.about p { margin-bottom: 1rem; max-width: 40em; }
+/* la photo : l'emplacement est prêt, invisible tant qu'il est vide */
+.photo:not(:has(img)) { display: none; }
+.photo img { display: block; width: 100%; max-width: 16rem; height: auto; margin: 0 auto; border: var(--trait-epais); border-radius: 18px; box-shadow: var(--ombre); }
+.titre-domaines { margin: 2.5rem 0 1.25rem; }
+
+.contact { max-width: 44rem; }
+.contact > p { margin-bottom: 1.5rem; }
+.contacts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; padding: 0.8rem 0; border-top: 2px solid var(--trait); }
+.quoi { min-width: 6.5rem; font-weight: 800; }
+
+.footer { padding: 2.5rem 0; text-align: center; font-size: 0.95rem; color: var(--doux); }
+.footer .tagline { font-family: "Caveat", cursive; font-size: 1.6rem; line-height: 1.2; color: var(--texte); margin-bottom: 0.75rem; }
+
+.barre { display: none; }
+@media (max-width: 40rem) {
+  .hero-btn { display: none; }
+  .barre { display: block; position: fixed; inset: auto 0 0 0; padding: 0.75rem 1rem 1rem; background: var(--fond); border-top: var(--trait-epais); }
+  .barre .btn { display: block; }
+  body { padding-bottom: 5.5rem; }
+}
+
+/* page des mentions légales */
+.texte { max-width: 44rem; padding-block: 2rem 4rem; }
+.texte h1 { margin-bottom: 1.5rem; }
+.texte p { margin-bottom: 0.75rem; }
+.texte h2 { font-size: 1.35rem; margin: 2rem 0 0.5rem; }
